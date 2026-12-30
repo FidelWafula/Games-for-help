@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>THE HIDDEN TREASURE: CHRONICLES — By Fidel</title>
+<meta name="description" content="A game built by Fidel. 6 lands. 1 treasure. Unlimited Aura.">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800;900&family=Inter:wght@400;600;800&family=JetBrains+Mono:wght@600;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{--gold:#f5c518;--gold2:#ff8a00;--red:#e11d48;--bg:#070a14;--line:rgba(255,255,255,.13);--radius:24px}
+html{scroll-behavior:smooth}
+body{margin:0;min-height:100vh;background:var(--bg);color:#fff;font-family:Inter,system-ui,sans-serif;overflow-x:hidden}
+.bg{
+  position:fixed;inset:0;z-index:0;
+  background:
+    radial-gradient(900px 420px at 15% 0%,rgba(245,197,24,.22),transparent 60%),
+    radial-gradient(700px 420px at 90% 20%,rgba(225,29,72,.20),transparent 60%),
+    url('https://i.postimg.cc/JDGp0KWb/0e594cf42fce23db3b187aad150366c1.jpg') center/cover;
+}
+.bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,10,20,.68),rgba(7,10,20,.92) 55%,#070a14)}
+.ember{position:fixed;z-index:1;pointer-events:none;border-radius:50%;background:var(--gold);opacity:.7;animation:rise linear infinite}
+@keyframes rise{from{transform:translateY(110vh) translateX(0) scale(1);opacity:0}10%{opacity:.8}to{transform:translateY(-10vh) translateX(30px) scale(.3);opacity:0}}
+.wrap{position:relative;z-index:2;max-width:520px;margin:0 auto;padding:14px 14px 50px;min-height:100vh;display:flex;flex-direction:column}
+.hud{display:flex;gap:10px;align-items:center;background:rgba(15,23,42,.88);backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:18px;padding:10px 12px;font-family:'JetBrains Mono',monospace;font-size:12px;position:sticky;top:10px;z-index:30;box-shadow:0 12px 30px rgba(0,0,0,.4)}
+.hud b{color:var(--gold)}
+.avatar{width:40px;height:40px;border-radius:50%;border:2px solid var(--gold);object-fit:cover;flex-shrink:0}
+.xp{height:8px;background:#1e293b;border-radius:99px;overflow:hidden;flex:1;min-width:50px;margin-top:4px}
+.xp i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),var(--gold2));transition:.6s}
+.card{background:linear-gradient(180deg,rgba(30,41,59,.95),rgba(15,23,42,.97));border:1px solid var(--line);border-radius:var(--radius);padding:22px;box-shadow:0 30px 80px rgba(0,0,0,.55);margin-top:14px;animation:riseIn .45s ease both;position:relative;overflow:hidden}
+.card::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--gold),var(--gold2),var(--red))}
+@keyframes riseIn{from{opacity:0;transform:translateY(16px) scale(.98)}to{opacity:1;transform:none}}
+h1{font-family:Cinzel,serif;font-size:34px;line-height:.95;margin:6px 0 8px;letter-spacing:.5px}
+h1 span{background:linear-gradient(90deg,var(--gold),var(--gold2));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+h2{font-size:19px;margin:6px 0}
+p{color:#d1d5db;line-height:1.6;font-size:15.5px}
+.small{font-size:13px;color:#9ca3af}
+.badge{display:inline-flex;gap:6px;background:rgba(245,197,24,.13);border:1px solid rgba(245,197,24,.4);color:var(--gold);font-size:11px;font-weight:800;letter-spacing:.8px;padding:6px 10px;border-radius:99px;font-family:'JetBrains Mono',monospace}
+button{width:100%;padding:15px;border-radius:15px;border:0;font:inherit;font-weight:800;cursor:pointer;margin-top:10px;transition:.15s}
+button:active{transform:scale(.97)}
+.btn-gold{background:linear-gradient(90deg,var(--gold),var(--gold2));color:#111;box-shadow:0 10px 25px rgba(245,197,24,.35)}
+.btn-dark{background:#fff;color:#111}
+.btn-ghost{background:transparent;color:#fff;border:1px solid var(--line)}
+input{width:100%;padding:15px;border-radius:14px;border:1px solid var(--line);background:#0b1220;color:#fff;font:inherit;text-align:center;margin-top:10px;outline:none}
+input:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(245,197,24,.25)}
+.hero{width:100%;height:210px;object-fit:cover;border-radius:18px;border:1px solid var(--line);margin:12px 0;animation:slowZoom 9s ease-in-out infinite alternate;box-shadow:0 15px 35px rgba(0,0,0,.5)}
+.hero-sm{height:140px}
+@keyframes slowZoom{from{transform:scale(1)}to{transform:scale(1.06)}}
+.hero-frame{position:relative}
+.hero-frame::after{content:"DRAGON REALM • LEVEL 1";position:absolute;left:12px;bottom:22px;background:rgba(0,0,0,.7);font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:1px;padding:6px 10px;border-radius:99px;border:1px solid rgba(245,197,24,.5);color:var(--gold)}
+.dialog{display:flex;gap:12px;background:#0b1220;border:1px solid var(--line);border-radius:16px;padding:12px;margin:12px 0;text-align:left}
+.dialog img{width:52px;height:52px;border-radius:50%;object-fit:cover;border:2px solid var(--gold);flex-shrink:0}
+.dialog b{color:var(--gold);font-size:12px;letter-spacing:.8px}
+.dialog p{margin:4px 0 0;font-size:15px;min-height:44px;color:#e5e7eb}
+.world{position:relative;height:280px;border-radius:18px;overflow:hidden;border:1px solid var(--line);margin:12px 0;background:url('https://i.postimg.cc/zbVxvp1x/8a508e46e49084093633f2ae7e26b3f3.jpg') center/cover}
+.world::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.1),rgba(0,0,0,.6))}
+.node{position:absolute;width:58px;height:58px;border-radius:50%;border:3px solid #fff;background:#111;display:flex;align-items:center;justify-content:center;font-size:24px;cursor:pointer;z-index:2;transition:.2s;box-shadow:0 10px 22px rgba(0,0,0,.6);overflow:hidden}
+.node img{width:100%;height:100%;object-fit:cover}
+.node:hover{transform:scale(1.12)}
+.node.done{border-color:var(--gold)}
+.node.current{animation:pulse 1.2s infinite;border-color:var(--gold)}
+.node.locked{opacity:.4;filter:grayscale(1)}
+@keyframes pulse{50%{box-shadow:0 0 0 9px rgba(245,197,24,.28)}}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:12px 0}
+.tile{aspect-ratio:1;border-radius:12px;overflow:hidden;border:2px solid var(--line);cursor:pointer;background:#222;position:relative;transition:.2s}
+.tile img{width:100%;height:100%;object-fit:cover;transition:.3s}
+.tile:hover{transform:scale(1.04);z-index:2}
+.tile:hover img{transform:scale(1.12)}
+.tile.sel{border-color:var(--gold);box-shadow:0 0 0 3px rgba(245,197,24,.45)}
+.tile.dim{opacity:.25}
+.memory{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:14px 0;perspective:700px}
+.mem{aspect-ratio:1;border-radius:12px;cursor:pointer;position:relative;transform-style:preserve-3d;transition:transform .55s}
+.mem .front,.mem .back{position:absolute;inset:0;border-radius:12px;backface-visibility:hidden;overflow:hidden}
+.mem .front{background:#111827;display:flex;align-items:center;justify-content:center;font-size:26px;color:var(--gold);border:2px solid var(--line)}
+.mem .back{transform:rotateY(180deg)}
+.mem .back img{width:100%;height:100%;object-fit:cover}
+.mem.open{transform:rotateY(180deg)}
+.seq{display:flex;gap:8px;justify-content:center;margin:14px 0}
+.seq-btn{width:58px;height:58px;border-radius:14px;border:1px solid var(--line);background:#1f2937;cursor:pointer;overflow:hidden;padding:0}
+.seq-btn img{width:100%;height:100%;object-fit:cover}
+.seq-btn.active{outline:3px solid var(--gold);transform:scale(1.07)}
+.boss-bar{height:14px;background:#222;border-radius:99px;overflow:hidden;margin:10px 0;border:1px solid var(--line)}
+.boss-bar i{display:block;height:100%;background:linear-gradient(90deg,#ef4444,#f97316);transition:.45s}
+.boss-img{width:100%;height:200px;object-fit:cover;border-radius:18px;border:2px solid var(--red);margin:10px 0}
+.shake{animation:shake .4s}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.toast{position:fixed;top:78px;left:50%;transform:translateX(-50%);background:var(--gold);color:#111;padding:11px 18px;border-radius:99px;font-weight:800;z-index:99;display:none;box-shadow:0 12px 30px rgba(0,0,0,.45);font-size:14px;max-width:90%;text-align:center}
+.inv{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.inv-item{width:50px;height:50px;border-radius:12px;overflow:hidden;border:2px solid var(--line);opacity:.35;transition:.3s}
+.inv-item img{width:100%;height:100%;object-fit:cover}
+.inv-item.got{opacity:1;border-color:var(--gold);transform:scale(1.05);box-shadow:0 0 0 3px rgba(245,197,24,.35)}
+.loading{position:fixed;inset:0;z-index:100;background:#070a14;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:20px;text-align:center}
+.load-bar{width:230px;height:8px;background:#222;border-radius:99px;overflow:hidden}
+.load-bar i{display:block;height:100%;width:0%;background:linear-gradient(90deg,var(--gold),var(--gold2));transition:.3s}
+.choice{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.choice button{margin-top:0}
+.timer{font-family:'JetBrains Mono',monospace;font-size:30px;font-weight:800;color:var(--gold);text-align:center;margin:10px 0}
+.certificate{border:2px dashed var(--gold);padding:16px;border-radius:16px;background:rgba(255,255,255,.04)}
+footer{margin-top:18px;text-align:center;font-family:'JetBrains Mono',monospace;font-size:11px;color:#6b7280;line-height:1.6}
+</style>
+</head>
+<body>
+<div class="bg"></div>
+<div id="embers"></div>
+
+<!-- LOADING — CANNOT GET STUCK -->
+<div class="loading" id="loading">
+  <img src="https://i.postimg.cc/JDGp0KWb/0e594cf42fce23db3b187aad150366c1.jpg" style="width:110px;height:110px;object-fit:cover;border-radius:22px;border:3px solid #f5c518;box-shadow:0 15px 35px rgba(0,0,0,.6)">
+  <h1 style="font-family:Cinzel,serif;font-size:38px;line-height:.95;margin:0">THE HIDDEN<br><span style="color:#f5c518">TREASURE</span></h1>
+  <p class="small" style="letter-spacing:3px">CHRONICLES • BY FIDEL</p>
+  <div class="load-bar"><i id="loadFill"></i></div>
+  <p class="small" id="loadText">Loading world...</p>
+  <button class="btn-gold" id="enterBtn" style="max-width:260px;display:none" onclick="enterGame()">▶ TAP TO ENTER</button>
+  <p class="small" style="opacity:.5">If it stays here, tap anywhere</p>
+</div>
+
+<div class="wrap" id="app" style="display:none">
+
+  <!-- HUD — CAT AVATAR -->
+  <div class="hud">
+    <img class="avatar" id="hudAvatar" src="https://i.postimg.cc/cKDDd2PJ/2e7e3d8c81119bc41b6bd725215627ff.jpg" alt="You">
+    <div style="min-width:0;flex:1">
+      <div><b id="hudName">PLAYER</b> • Lv <b id="hudLevel">1</b></div>
+      <div class="xp"><i id="xpFill" style="width:10%"></i></div>
+      <div style="font-size:10px;color:#9ca3af;margin-top:2px" id="hudChapter">Chapter 0 • Prologue</div>
+    </div>
+    <div style="text-align:right;line-height:1.4">
+      ⭐ <b id="hudScore">100</b><br>
+      ❤️ <b id="hudLives">3</b> • 🪙 <b id="hudCoins">0</b>
+    </div>
+  </div>
+
+  <div id="main"></div>
+
+  <footer>
+    THE HIDDEN TREASURE: CHRONICLES<br>
+    HTML • CSS • JAVASCRIPT • NO TEMPLATES<br>
+    BUILT BY FIDEL © 2026 • <span style="color:#f5c518">UNLIMITED AURA EDITION</span>
+  </footer>
+</div>
+
+<div class="toast" id="toast"></div>
+<audio id="audio" preload="auto"></audio>
+<script>
+// ====================================================
+// PART 3 — CONFIG + SONG + LEVELS 1-3 — ALL LINKS
+// ====================================================
+
+// ===== SONG — BACKGROUND MUSIC =====
+const SONG = "https://files.catbox.moe/eai9sg.mp3";
+let musicOn = false;
+let bgMusic = null;
+function toggleMusic(){
+  if(!bgMusic){
+    bgMusic = new Audio(SONG);
+    bgMusic.loop = true;
+    bgMusic.volume = 0.4;
+  }
+  if(musicOn){ bgMusic.pause(); musicOn = false; }
+  else { bgMusic.play().catch(()=>{}); musicOn = true; }
+  const b = document.getElementById("musicBtn");
+  if(b) b.textContent = musicOn ? "🎵 Music: ON (tap to mute)" : "🔇 Music: OFF (tap to play)";
+  return musicOn;
+}
+document.addEventListener("click", function firstTap(){
+  if(!musicOn) toggleMusic();
+  document.removeEventListener("click", firstTap);
+}, { once: false });
+
+// ===== YOUR PICS + PERSONAL INFO — ALL LINKS =====
+const GAME = {
+  forName: "Alex",
+  fromName: "Fidel",
+  nickname: "babe",
+  firstMeet: "school",
+  favThing: "music",
+  heroImg: "https://i.postimg.cc/JDGp0KWb/0e594cf42fce23db3b187aad150366c1.jpg",
+  avatar: "https://i.postimg.cc/cKDDd2PJ/2e7e3d8c81119bc41b6bd725215627ff.jpg",
+  themImg: "https://i.postimg.cc/f3W2nDqW/52c6ed0b3ed5c41c669b5e30aab7db7b.jpg",
+  guideImg: "https://i.postimg.cc/CBzc5JVd/54fd342016876d032c485dc4e0cd89a1.jpg",
+  treasureImg: "https://i.postimg.cc/JDGp0KWj/fab56d4a57301c63da645e8ea1a3e927.jpg",
+  finalMessage: "You didn't just finish a website. You finished a whole game I built for you. Unlimited aura unlocked."
+};
+const PICS = {
+  forest: "https://i.postimg.cc/zbVxvp1x/8a508e46e49084093633f2ae7e26b3f3.jpg",
+  river: "https://i.postimg.cc/62yMqzNf/aba490fbf650d056b5e8348ee44bc228.jpg",
+  cave: "https://i.postimg.cc/wtWW9Zns/d073fd1b0ae8ac96196b59a241e5b764.jpg",
+  fire: "https://i.postimg.cc/xkss9hBM/ee36c9d6f98655157f09a05d74a872da.jpg",
+  gem: "https://i.postimg.cc/JDGp0KWb/0e594cf42fce23db3b187aad150366c1.jpg",
+  key: "https://i.postimg.cc/zbVxvp1x/8a508e46e49084093633f2ae7e26b3f3.jpg",
+  compass: "https://i.postimg.cc/62yMqzNf/aba490fbf650d056b5e8348ee44bc228.jpg",
+  treasure: "https://i.postimg.cc/JDGp0KWj/fab56d4a57301c63da645e8ea1a3e927.jpg",
+  boss: "https://i.postimg.cc/hPGWYcqz/5f7da089c5d59de8f2a4c9c27ddf7f25.jpg"
+};
+const VN = {
+  start: { file: SONG, text: "Heyy you, I hid something and you will have to find it 🎵" },
+  safe:  { file: SONG, text: "You're safe now 🎵" },
+  think: { file: SONG, text: "Still think about that 🎵" },
+  wrong: { file: SONG, text: "Really? Try again before I get offended 🎵" }
+};
+// ====================================================
+
+const main = document.getElementById("main");
+const audio = document.getElementById("audio");
+let state = null;
+try { state = JSON.parse(localStorage.getItem("chronicles_v5") || "null"); } catch(e){ state = null; }
+if(!state) state = { step:0, score:100, lives:3, coins:0, xp:10, inventory:[], started:false };
+let codeTimer = null;
+
+const embersDiv = document.getElementById("embers");
+for(let i=0;i<14;i++){
+  const e = document.createElement("div");
+  e.className = "ember";
+  const s = 3 + Math.random()*5;
+  e.style.width = s+"px"; e.style.height = s+"px";
+  e.style.left = Math.random()*100+"vw";
+  e.style.animationDuration = (6+Math.random()*8)+"s";
+  e.style.animationDelay = (-Math.random()*8)+"s";
+  embersDiv.appendChild(e);
+}
+
+let entered = false;
+function enterGame(){
+  if(entered) return; entered = true;
+  document.getElementById("loading").style.display = "none";
+  document.getElementById("app").style.display = "flex";
+  if(state.started) showWorld(); else showIntro();
+}
+setTimeout(()=>{
+  document.getElementById("loadFill").style.width = "100%";
+  document.getElementById("loadText").textContent = "Ready!";
+  document.getElementById("enterBtn").style.display = "block";
+}, 800);
+setTimeout(enterGame, 1500);
+document.getElementById("loading").addEventListener("click", enterGame);
+
+function toast(m){
+  const t = document.getElementById("toast");
+  t.textContent = m; t.style.display = "block";
+  setTimeout(()=> t.style.display = "none", 1800);
+}
+function play(k){
+  if(bgMusic && !musicOn) toggleMusic();
+  else if(!bgMusic) toggleMusic();
+  audio.pause(); audio.src = VN[k].file; audio.play().catch(()=>{});
+}
+function sfx(ok){
+  try{
+    const c = new (window.AudioContext||window.webkitAudioContext)();
+    const o = c.createOscillator(); o.frequency.value = ok ? 880 : 180;
+    o.connect(c.destination); o.start(); setTimeout(()=> o.stop(), ok ? 150 : 280);
+  }catch(e){}
+}
+function save(){ try{ localStorage.setItem("chronicles_v5", JSON.stringify(state)); }catch(e){} updateHUD(); }
+function updateHUD(){
+  document.getElementById("hudName").textContent = GAME.forName.toUpperCase();
+  document.getElementById("hudScore").textContent = state.score;
+  document.getElementById("hudLives").textContent = state.lives;
+  document.getElementById("hudCoins").textContent = state.coins;
+  document.getElementById("hudLevel").textContent = 1 + Math.floor(state.xp/100);
+  document.getElementById("xpFill").style.width = (state.xp % 100) + "%";
+  document.getElementById("hudAvatar").src = GAME.avatar;
+  document.getElementById("hudChapter").textContent = "Chapter " + Math.min(state.step+1,6) + " / 6";
+}
+function addXP(n){ state.xp += n; state.score += n; state.coins += 5; toast(`+${n} XP • +5 🪙`); sfx(true); save(); }
+function fail(){
+  play("wrong"); sfx(false);
+  state.score = Math.max(0, state.score - 15); state.lives--; save();
+  main.classList.remove("shake"); void main.offsetWidth; main.classList.add("shake");
+  if(state.lives <= 0){
+    setTimeout(()=>{
+      main.innerHTML = `<div class="card"><h1>GAME OVER 💀</h1><p>You ran out of lives, ${GAME.forName}.</p><button class="btn-gold" onclick="resetGame()">Try Again 🔁</button></div>`;
+    }, 700);
+    return true;
+  }
+  return false;
+}
+function resetGame(){ localStorage.removeItem("chronicles_v5"); location.reload(); }
+function typeText(el, text, speed=20){
+  if(!el) return; el.textContent=""; let i=0; clearInterval(el._t);
+  el._t = setInterval(()=>{ el.textContent = text.slice(0, ++i); if(i>=text.length) clearInterval(el._t); }, speed);
+}
+function dialogHTML(name, img){
+  return `<div class="dialog"><img src="${img}"><div><b>${name}</b><p class="dlg-text"></p></div></div>`;
+}
+function invHTML(){
+  const pics = [PICS.forest, PICS.river, PICS.cave, PICS.fire, PICS.boss, PICS.treasure];
+  return `<div class="inv">${pics.map((src,i)=>`<div class="inv-item ${state.inventory.includes(i)?'got':''}"><img src="${src}"></div>`).join("")}</div><p class="small">Inventory ${state.inventory.length}/6</p>`;
+}
+function musicBtnHTML(){
+  return `<button class="btn-ghost" id="musicBtn" onclick="toggleMusic()">🎵 Music: OFF (tap to play)</button>`;
+}
+function showIntro(){
+  updateHUD();
+  main.innerHTML = `<div class="card">
+    <span class="badge">✦ STORY MODE • 6 CHAPTERS • SAVE PROGRESS</span>
+    <h1>THE HIDDEN<br><span>TREASURE</span></h1>
+    <p style="font-family:Cinzel,serif;color:#f5c518;letter-spacing:3px;font-size:12px">CHRONICLES • UNLIMITED AURA EDITION</p>
+    <div class="hero-frame"><img class="hero" src="${GAME.heroImg}"></div>
+    <p>For <b style="color:#fff">${GAME.forName}</b> — built by <b style="color:#fff">${GAME.fromName}</b>. Not a quiz. A game.</p>
+    ${musicBtnHTML()}
+    <p class="small">Travel the world. Solve puzzles. Collect items. Beat the boss. Claim the Ronaldo treasure.</p>
+    <div style="display:flex;gap:6px;flex-wrap:wrap"><span class="badge">🗺️ WORLD MAP</span><span class="badge">🎒 INVENTORY</span><span class="badge">⚔️ BOSS</span></div>
+    <button class="btn-gold" onclick="startStory()">▶ BEGIN STORY</button>
+    ${state.step>0 ? `<button class="btn-ghost" onclick="showWorld()">↩ Continue Chapter ${state.step+1}</button>` : ""}
+  </div>`;
+}
+function startStory(){
+  state.started = true; save();
+  main.innerHTML = `<div class="card">
+    <span class="badge">CHAPTER 0 • PROLOGUE</span>
+    <h1>A Letter<br>Arrives ✉️</h1>
+    ${dialogHTML("GUIDE • " + GAME.fromName, GAME.guideImg)}
+    <p class="small" style="font-style:italic;color:#f5c518">“${VN.start.text}”</p>
+    ${musicBtnHTML()}
+    <button class="btn-ghost" onclick="play('start')">▶ Play Song 🎵</button>
+    <button class="btn-gold" onclick="showWorld()">Open World Map 🗺️</button>
+  </div>`;
+  typeText(document.querySelector(".dlg-text"), `Hey ${GAME.forName}, I left you something. It's hidden across 6 lands. You're the only one who can find it.`);
+}
+function showWorld(){
+  updateHUD();
+  const nodes = [
+    {x:"12%",y:"62%",img:PICS.forest,label:"Old Map"},
+    {x:"38%",y:"28%",img:PICS.river,label:"Memory"},
+    {x:"62%",y:"62%",img:PICS.cave,label:"Code"},
+    {x:"78%",y:"22%",img:PICS.fire,label:"Campfire"},
+    {x:"32%",y:"68%",img:PICS.boss,label:"Cave Boss"},
+    {x:"68%",y:"68%",img:PICS.treasure,label:"Treasure"}
+  ];
+  main.innerHTML = `<div class="card">
+    <span class="badge">WORLD MAP • CHAPTER ${Math.min(state.step+1,6)} / 6</span>
+    <h1>Choose Your<br><span>Next Land</span></h1>
+    ${musicBtnHTML()}
+    <div class="world">
+      ${nodes.map((n,i)=>`<div class="node ${i<state.step?'done':i===state.step?'current':'locked'}" style="left:${n.x};top:${n.y}" onclick="goLevel(${i})">${i<state.step?'✅':`<img src="${n.img}">`}</div>`).join("")}
+    </div>
+    <p><b>Next:</b> ${nodes[state.step]?.label || "Treasure"} — Tap the glowing node.</p>
+    ${invHTML()}
+    <button class="btn-ghost" onclick="showIntro()">← Back to Home</button>
+  </div>`;
+  const mb = document.getElementById("musicBtn");
+  if(mb) mb.textContent = musicOn ? "🎵 Music: ON (tap to mute)" : "🔇 Music: OFF (tap to play)";
+}
+function goLevel(i){
+  if(i !== state.step){ toast("That land is locked! Finish the glowing one first 🔒"); return; }
+  renderLevel();
+}
+function renderLevel(){ [lvl1, lvl2, lvl3, lvl4, lvl5, lvl6][state.step](); }
+function completeLevel(){
+  state.inventory.push(state.step); state.step++; addXP(30); save();
+  if(state.step >= 6) finish(); else showWorld();
+}
+function lvl1(){
+  const tiles = [PICS.forest, PICS.river, GAME.heroImg, PICS.cave, PICS.fire, PICS.treasure, PICS.boss, PICS.river, PICS.forest, PICS.cave, PICS.fire, PICS.treasure, PICS.boss, PICS.forest, PICS.river, GAME.heroImg];
+  main.innerHTML = `<div class="card">
+    <span class="badge">CHAPTER 1 • THE OLD MAP</span>
+    <h1>Find The<br><span>Old Map</span></h1>
+    ${dialogHTML("GUIDE", GAME.guideImg)}
+    <p>Riddle: “I have cities but no houses, rivers but no water.” Tap the picture that IS the answer.</p>
+    <div class="grid4">${tiles.map((src,i)=>`<div class="tile" onclick="checkTile(this,${i===2})"><img src="${src}"></div>`).join("")}</div>
+    <p class="small">Hint: It's the dragon artwork...</p>
+    ${musicBtnHTML()}
+    <button class="btn-ghost" onclick="showWorld()">← Back to Map</button>
+  </div>`;
+  typeText(document.querySelector(".dlg-text"), "Look for the map, not the forest. You know this one.");
+}
+function checkTile(el, ok){
+  if(ok){ el.classList.add("sel"); sfx(true); toast("Correct! +30 XP"); setTimeout(completeLevel, 500); }
+  else { el.classList.add("dim"); if(!fail()) toast("Wrong tile! -15"); }
+}
+let seq = [], userSeq = [];
+function lvl2(){
+  seq = [0,1,2,3].sort(()=> Math.random()-0.5); userSeq = [];
+  const imgs = [PICS.forest, PICS.river, PICS.cave, PICS.fire];
+  main.innerHTML = `<div class="card">
+    <span class="badge">CHAPTER 2 • MEMORY CAVE</span>
+    <h1>Repeat The<br><span>Sequence</span></h1>
+    <p>Watch the pattern. Then repeat it.</p>
+    <div class="seq">${imgs.map((src,i)=>`<button class="seq-btn" id="seq${i}" onclick="pressSeq(${i})"><img src="${src}"></button>`).join("")}</div>
+    <p class="small" id="seqMsg">Tap Play to see pattern</p>
+    <button class="btn-gold" onclick="playSeq()">▶ Play Sequence</button>
+    ${musicBtnHTML()}
+    <button class="btn-ghost" onclick="showWorld()">← Back</button>
+  </div>`;
+}
+function playSeq(){
+  let i = 0; document.getElementById("seqMsg").textContent = "Watch...";
+  let int = setInterval(()=>{
+    if(i >= seq.length){ clearInterval(int); document.getElementById("seqMsg").textContent = "Your turn! Repeat it."; return; }
+    let b = document.getElementById("seq"+seq[i]); if(b) b.classList.add("active"); sfx(true);
+    setTimeout(()=>{ if(b) b.classList.remove("active"); }, 450); i++;
+  }, 600);
+}
+function pressSeq(i){
+  userSeq.push(i); let idx = userSeq.length-1;
+  if(userSeq[idx] !== seq[idx]){
+    if(!fail()){ userSeq = []; document.getElementById("seqMsg").textContent = "Wrong! Watch again."; }
+    return;
+  }
+  if(userSeq.length === seq.length){ sfx(true); toast("Sequence cleared!"); setTimeout(completeLevel, 500); }
+}
+let codeInput = "", timeLeft = 30;
+function lvl3(){
+  codeInput = ""; timeLeft = 30; clearInterval(codeTimer);
+  main.innerHTML = `<div class="card">
+    <span class="badge">CHAPTER 3 • CODE BREAKER • 30s</span>
+    <h1>Crack The<br><span>Code</span></h1>
+    <img class="hero hero-sm" src="${PICS.fire}">
+    <div class="timer" id="timer">00:30</div>
+    <p class="small" style="font-style:italic;color:#f5c518">“${VN.safe.text}”</p>
+    <button class="btn-ghost" onclick="play('safe')">▶ Play Song 🎵</button>
+    <p>Code hint: The year this game was built. <b>20__</b></p>
+    <div style="display:flex;gap:10px;justify-content:center;margin:14px 0">${[0,1,2,3].map(i=>`<div style="width:48px;height:48px;background:#fff;color:#111;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:800" id="dot${i}">•</div>`).join("")}</div>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px">${[1,2,3,4,5,6,7,8,9,"C",0,"✓"].map(k=>`<button class="btn-dark" style="margin:0" onclick="pressKey('${k}')">${k}</button>`).join("")}</div>
+    ${musicBtnHTML()}
+  </div>`;
+  codeTimer = setInterval(()=>{
+    timeLeft--;
+    const t = document.getElementById("timer");
+    if(t) t.textContent = `00:${String(Math.max(0,timeLeft)).padStart(2,'0')}`;
+    if(timeLeft <= 0){ clearInterval(codeTimer); if(!fail()){ toast("Time up!"); showWorld(); } }
+  }, 1000);
+}
+function pressKey(k){
+  if(k === "C") codeInput = "";
+  else if(k === "✓"){
+    clearInterval(codeTimer);
+    if(codeInput === "2026"){ sfx(true); completeLevel(); }
+    else if(!fail()){ lvl3(); }
+  }
+  else if(codeInput.length < 4) codeInput += k;
+  for(let i=0;i<4;i++){ let d = document.getElementById("dot"+i); if(d) d.textContent = codeInput[i] || "•"; }
+}
+// ===== LEVEL 4 — CAMPFIRE CHOICE =====
+function lvl4(){
+  main.innerHTML = `<div class="card">
+    <span class="badge">CHAPTER 4 • CAMPFIRE • CHOICE MATTERS</span>
+    <h1>What Would<br><span>${GAME.forName} Do?</span></h1>
+    <img class="hero hero-sm" src="${PICS.fire}">
+    ${dialogHTML("GUIDE • " + GAME.fromName, GAME.guideImg)}
+    <p class="small" style="font-style:italic;color:#f5c518">“${VN.think.text}”</p>
+    <button class="btn-ghost" onclick="play('think')">▶ Play Song 🎵</button>
+    <p>You’re lost at campfire. Your friend ${GAME.fromName} is tired. What do you do?</p>
+    <button class="btn-gold" onclick="choice4(true)">🔥 Share your fire + food (Kind)</button>
+    <button class="btn-dark" onclick="choice4(false)">😤 Keep it all for yourself (Selfish)</button>
+    ${musicBtnHTML()}
+    <button class="btn-ghost" onclick="showWorld()">← Back</button>
+  </div>`;
+  typeText(document.querySelector(".dlg-text"), `${GAME.forName}, this choice shows who you really are. Choose wisely.`);
+}
+function choice4(kind){
+  if(kind){ sfx(true); toast("Kind choice! +30 XP"); setTimeout(completeLevel, 500); }
+  else if(!fail()){ toast("That was cold... -15"); }
+}
+
+// ===== LEVEL 5 — BOSS — ELDER =====
+let bossHP = 100, playerHP = 100;
+function lvl5(){
+  bossHP = 100; playerHP = 100;
+  main.innerHTML = `<div class="card">
+    <span class="badge">CHAPTER 5 • CAVE BOSS • ELDER</span>
+    <h1>Beat The<br><span>Elder 👴⚔️</span></h1>
+    <img class="hero hero-sm" src="${PICS.boss}">
+    <p>Boss HP: <b id="bossHP">100</b> | Your HP: <b id="playerHP">100</b></p>
+    <div style="background:#222;height:14px;border-radius:10px;overflow:hidden;margin:8px 0"><div id="bossBar" style="width:100%;height:100%;background:#e11d48"></div></div>
+    <p class="small">Elder says: “If you want the treasure, prove you’re worthy!”</p>
+    <button class="btn-gold" onclick="attackBoss('sword')">⚔️ Sword Attack (-25 Boss)</button>
+    <button class="btn-gold" onclick="attackBoss('magic')">✨ Magic (-35 Boss, -10 You)</button>
+    <button class="btn-dark" onclick="attackBoss('heal')">💚 Heal (+25 You)</button>
+    ${musicBtnHTML()}
+    <button class="btn-ghost" onclick="showWorld()">← Run Away</button>
+  </div>`;
+}
+function attackBoss(move){
+  if(move === "sword"){ bossHP -= 25; playerHP -= 10; }
+  if(move === "magic"){ bossHP -= 35; playerHP -= 10; }
+  if(move === "heal"){ playerHP = Math.min(100, playerHP + 25); playerHP -= 8; }
+  sfx(bossHP > 0);
+  document.getElementById("bossHP").textContent = Math.max(0,bossHP);
+  document.getElementById("playerHP").textContent = Math.max(0,playerHP);
+  document.getElementById("bossBar").style.width = Math.max(0,bossHP) + "%";
+  if(bossHP <= 0){ toast("BOSS DEFEATED!"); setTimeout(completeLevel, 600); return; }
+  if(playerHP <= 0){ if(!fail()) lvl5(); }
+}
+
+// ===== LEVEL 6 — FINAL — RONALDO TREASURE =====
+function lvl6(){
+  main.innerHTML = `<div class="card">
+    <span class="badge">CHAPTER 6 • FINAL • TREASURE</span>
+    <h1>The Treasure<br><span>Is Yours 🏆</span></h1>
+    <div class="hero-frame"><img class="hero" src="${GAME.treasureImg}"></div>
+    ${dialogHTML("GUIDE • " + GAME.fromName, GAME.guideImg)}
+    <p class="small" style="font-style:italic;color:#f5c518">“${GAME.finalMessage}”</p>
+    <div style="background:#1a1a1a;border:1px solid #333;border-radius:14px;padding:12px;margin:12px 0">
+      <p><b>Final Question:</b> Who is the GOAT? ⚽</p>
+      <button class="btn-gold" onclick="finalChoice(true)">🐐 RONALDO — SIUUU!</button>
+      <button class="btn-dark" onclick="finalChoice(false)">Someone else...</button>
+    </div>
+    ${musicBtnHTML()}
+    <button class="btn-ghost" onclick="showWorld()">← Back</button>
+  </div>`;
+  typeText(document.querySelector(".dlg-text"), `${GAME.forName}, you made it. One last question before the treasure opens...`);
+}
+function finalChoice(isRonaldo){
+  if(isRonaldo){ sfx(true); completeLevel(); }
+  else if(!fail()){ toast("Wrong answer! Ronaldo is the GOAT 😤"); }
+}
+
+// ===== FINISH / ENDING =====
+function finish(){
+  clearInterval(codeTimer);
+  if(bgMusic) bgMusic.pause();
+  main.innerHTML = `<div class="card">
+    <span class="badge">🏆 COMPLETED • ALL 6 CHAPTERS</span>
+    <h1>YOU FOUND<br><span>THE TREASURE!</span></h1>
+    <div class="hero-frame"><img class="hero" src="${GAME.treasureImg}"></div>
+    <div style="text-align:left;background:#111;border:1px solid #333;border-radius:14px;padding:14px;margin:12px 0">
+      <p><b>For:</b> ${GAME.forName}</p>
+      <p><b>From:</b> ${GAME.fromName}</p>
+      <p><b>Final Score:</b> ${state.score} ⭐ | <b>Coins:</b> ${state.coins} 🪙 | <b>XP:</b> ${state.xp}</p>
+      <p style="color:#f5c518;font-style:italic">“${GAME.finalMessage}”</p>
+    </div>
+    <img src="${GAME.themImg}" style="width:100%;border-radius:14px;object-fit:cover;max-height:220px">
+    <p class="small">Screenshot this page and send it to ${GAME.fromName} 📸</p>
+    <button class="btn-gold" onclick="toggleMusic()">🎵 Play Song Again</button>
+    <button class="btn-ghost" onclick="resetGame()">🔁 Play Again</button>
+  </div>`;
+  confetti();
+}
+function confetti(){
+  for(let i=0;i<40;i++){
+    const c = document.createElement("div");
+    c.style.cssText = `position:fixed;top:-10px;left:${Math.random()*100}vw;width:8px;height:8px;background:${["#f5c518","#e11d48","#22c55e","#fff"][i%4]};z-index:999;animation:fall ${2+Math.random()*2}s linear forwards`;
+    document.body.appendChild(c);
+    setTimeout(()=> c.remove(), 4000);
+  }
+  const st = document.createElement("style");
+  st.textContent = "@keyframes fall{to{transform:translateY(110vh) rotate(720deg);opacity:0}}";
+  document.head.appendChild(st);
+}
+</script>
+</body>
+</html>
